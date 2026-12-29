@@ -1,85 +1,266 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1b1b1b">
-<meta name="description" content="上传课件，整理复习计划、讲解例题并生成模拟卷。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151515">
+<meta name="description" content="Turn lecture slides and notes into a study guide, worked examples and practice exams on your device.">
 <link rel="canonical" href="https://passmyexam.github.io/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; script-src 'self' 'wasm-unsafe-eval'; frame-src 'none'; worker-src 'self' blob:; img-src 'self' data:; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-<title>复习工作台 · AI4Examination</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://huggingface.co https://*.huggingface.co https://*.hf.co https://raw.githubusercontent.com; script-src 'self' 'wasm-unsafe-eval'; frame-src 'none'; worker-src 'self' blob:; img-src 'self' data:; font-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>AI4Examination</title>
 <link rel="icon" href="./mark.svg">
-<link rel="stylesheet" href="./style.css?v=6">
+<link rel="stylesheet" href="./workspace.css?v=41">
+</head>
+<body>
+<svg aria-hidden="true" class="symbol-store" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-panel-left" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" /></symbol>
+<symbol id="i-square-pen" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /></symbol>
+<symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+  <path d="M12 17h.01" /></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" />
+  <path d="m17 8-5-5-5 5" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="M12 5v14" /></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></symbol>
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+  <path d="m15 5 4 4" /></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-clipboard-minus" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M9 14h6" /></symbol>
+<symbol id="i-settings-2" viewBox="0 0 24 24"><path d="M14 17H5" />
+  <path d="M19 7h-9" />
+  <circle cx="17" cy="17" r="3" />
+  <circle cx="7" cy="7" r="3" /></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /></symbol>
+<symbol id="i-layout-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" />
+  <path d="M3 12h.01" />
+  <path d="M3 19h.01" />
+  <path d="M8 5h13" />
+  <path d="M8 12h13" />
+  <path d="M8 19h13" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" />
+  <path d="M7 17 17 7" /></symbol>
+<symbol id="i-ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></symbol>
+<symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-logo" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M1 2.9 8.8 6.5v4.2L1 7.1zm0 6.9 8 3.7L19 1.4v5.7L9 18.6l-8-3.8z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H5.5A1.5 1.5 0 0 0 4 4.5v15A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V9l-6-6Zm-1 0v7h7M8 13.5h8M8 17h5"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><rect x="2" y="3" width="5" height="18" rx=".7"/><rect x="7" y="3" width="5" height="18" rx=".7"/><path d="m12 4 4.5-1 5.5 17-4.6 1z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5V2h6v2.5M9 11h6M9 15h6"/></symbol>
+</defs></svg>
+<div id="workspace">
+  <aside id="sidebar" aria-label="Study navigation"></aside>
+  <button id="scrim" aria-label="Close sidebar" tabindex="-1" data-do="toggleSide"></button>
+  <div id="stage">
+    <header id="bar">
+      <div id="controls"></div>
+      <button id="vault" class="btn main"><span>Sign in</span></button>
+    </header>
+    <main id="main" tabindex="-1"><p>Opening the study workspace…</p><noscript>Please enable JavaScript.</noscript></main>
+    <p class="guest muted" id="guestHint">Guest sessions clear on refresh. Sign in to save a review.</p>
+    <div id="live" role="status"></div>
+  </div>
+</div>
+<div hidden id="parking">
+  <textarea id="goal" placeholder="e.g. Focus on topics covered in my midterm." maxlength="800"></textarea>
+  <button type="button" id="saveOutline" class="btn border">Save outline</button>
+</div>
+<button class="help-dot" aria-label="Help &amp; guide" title="Help &amp; guide" data-do="help">?</button>
+<input hidden type="file" id="files" multiple accept=".pdf,.ppt,.pptx,.docx,.txt,.md">
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+
+<input type="file" hidden id="folderInput" webkitdirectory multiple>
+<input type="file" hidden id="reportInput" accept=".json,application/json">
 <script defer src="./vendor/fflate.js"></script>
 <script defer src="./vendor/cfb.js"></script>
 <script defer src="./extract.js"></script>
 <script defer src="./plan.js?v=36"></script>
-<script defer src="./app.js?v=7"></script>
-<script defer src="./cloud.js?v=8"></script>
-<script defer src="./study.js?v=40"></script>
-</head>
-<body class="app">
-<aside id="rail" aria-label="复习导航">
- <div class="brand"><img src="./mark.svg" width="29" height="29" alt="">AI4Examination<button class="icon" data-act="collapse" aria-label="收起侧栏"><i data-icon="rail"></i></button></div>
- <nav class="menu">
-  <button data-act="new"><i data-icon="edit"></i>新建复习</button>
-  <button data-act="archives"><i data-icon="history"></i>我的存档</button>
- </nav>
- <section id="current" hidden><h2>本次资料</h2><div id="shortcuts"></div></section>
- <div class="bottom menu">
-  <button data-act="theme"><i data-icon="sun"></i><span>浅色模式</span></button>
-  <button data-act="help"><i data-icon="help"></i>使用说明</button>
- </div>
-</aside>
-<button id="shade" data-act="collapse" aria-label="关闭导航" tabindex="-1"></button>
-<main>
- <header class="top">
-  <button class="icon" id="expand" data-act="expand" aria-label="展开侧栏" aria-controls="rail"><i data-icon="rail"></i></button>
-  <strong id="pageName">复习工作台</strong>
-  <button id="vault"><span>登录 / 注册</span></button>
- </header>
- <section id="workspace" aria-labelledby="title">
-  <div class="workspaceInner">
-   <h1 id="title">今天想复习什么？</h1>
-   <p class="intro">上传课件，自动整理考点、讲解例题并生成模拟卷。</p>
-   <input hidden multiple type="file" id="files" accept=".ppt,.pptx,.docx,.pdf,.txt,.md">
-   <div class="composer">
-    <div id="fileList"></div>
-    <textarea id="goal" aria-label="复习侧重（选填）" maxlength="800" rows="2" placeholder="想重点复习哪些内容？（选填）"></textarea>
-    <div class="tools">
-     <button id="drop" data-act="browse"><i data-icon="plus"></i>添加课件</button>
-     <small id="count" role="status"></small>
-     <small id="length" hidden></small>
-     <button data-act="reset" hidden class="icon" aria-label="清空工作区" title="清空工作区"><i data-icon="trash"></i></button>
-     <button disabled data-act="plan" aria-label="查看复习计划" title="请先添加课件">查看计划</button>
-    </div>
-   </div>
-   <div id="alerts" role="alert"></div>
-   <p id="hint"></p>
-  </div>
-  <small id="guestHint">访客刷新后不保留记录。如需云端存档，请先登录再添加课件。</small>
- </section>
- <section id="review" hidden>
-  <button class="link back" data-act="back">返回修改</button>
-  <div class="heading"><h1 tabindex="-1" id="planTitle">复习计划</h1>
-   <div class="cloudActions"><button class="link" id="saveOutline">云端存档</button><button class="secondary" data-act="export"><i data-icon="download"></i>导出任务包</button></div>
-  </div>
-  <p id="summary"></p>
-  <section class="study">
-   <div class="row"><h2>本地分析</h2><small id="device">Qwen3.5-2B · 英文输出</small></div>
-   <p id="requirements">首次运行需下载约 1.1 GB 的模型，需支持 WebGPU。课件留在本机，刷新会清空未保存的结果。</p>
-   <div class="launch"><button class="primary" id="run">启动本地分析</button><span role="status" id="state">尚未运行</span></div>
-   <progress id="meter" hidden aria-label="已完成任务"></progress><div id="answer"></div>
-  </section>
-  <details><summary>资料索引</summary><div id="index"></div></details>
-  <details><summary>编辑分析指令</summary>
-   <textarea aria-label="指令草稿" id="instruction" rows="6" maxlength="3200"></textarea>
-   <div class="row"><small>导出的任务包包含原文和指令。</small><button class="link" data-act="restore">恢复草稿</button></div>
-  </details>
-  <details><summary>查看任务分配</summary><div id="jobs"></div></details>
- </section>
- <noscript>请启用 JavaScript 在本地解析文件。</noscript>
-</main>
-<dialog aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button data-act="close" aria-label="关闭"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
-<div id="live" role="status" aria-live="polite"></div>
-</body></html>
+<script defer src="./app.js?v=41"></script>
+<script defer src="./materials.js?v=41"></script>
+<script defer src="./study.js?v=41"></script>
+<script defer src="./results.js?v=41"></script>
+<script defer src="./reports.js?v=41"></script>
+<script defer src="./actions.js?v=41"></script>
+<script defer src="./cloud.js?v=41"></script>
+<!--
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- --
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body>
+</html>
