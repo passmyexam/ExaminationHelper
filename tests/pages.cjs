@@ -27,7 +27,7 @@ function surface(html,url){
   const input=page.$('#files');
   Object.defineProperty(input,'files',{value:[new File(['local lecture'],'demo.txt')]});
   await input.onchange({target:input});
-  page.$('[data-act="plan"]').click();
+  page.$('[data-do="preview"]').click();
   assert.equal(frame.getAttribute('src'),null);
   page.$('#saveOutline').click();assert.equal(frame.src,host+'/api/account-panel');
   let sent=0,saved=0;

@@ -32,7 +32,7 @@ for(const s of d.scripts)vm.runInContext(load(s.getAttribute('src').split('?')[0
   assert.ok(!$('dialog').open);
   Object.defineProperty($('#files'),'files',{value:[new File(['test content'],'Intro.txt')]});
   await $('#files').onchange({target:$('#files')});
-  $('[data-act="plan"]').click();
+  $('[data-do="preview"]').click();
   assert.equal(requests,0);
   $('#saveOutline').click();await tick();
   assert.equal($('#cloudForm').querySelectorAll('input').length,3);

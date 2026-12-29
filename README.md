@@ -2,13 +2,17 @@
 
 Use a lecture deck and an optional syllabus to build an exam review set in your browser. A short study goal changes the emphasis. The five views stay the same for every goal.
 
-[Public workspace](https://passmyexam.github.io/) · [Sign in](https://passmyexam.github.io/account.html#login) · [Design and code notes](design/exam-review.md) · [Mobile workspace](design/minimal-mobile.png) · [Review plan](design/minimal-plan.png) · [Acceptance tests](tests/acceptance.md)
+[Public workspace](https://passmyexam.github.io/) · [Sign in](https://passmyexam.github.io/account.html#login) · [Design and code notes](design/exam-review.md)
 
-![Review workspace](design/minimal-desktop.png)
+## UI update (#5)
+
+The workspace runs the same browser model as the public site. All study and exam requests use the existing worker and its pinned Qwen3.5-2B checkpoint. There is no model selector. Open JSON reads prior AI4Examination review files and PassMyExam Lab 1.0 or 1.0.1 reports for review. Importing a file never starts inference.
+
+This branch starts at `dev`. Because `dev` lacked the application, the first commit restores the source snapshot from `9ade00e` and keeps the current `AGENTS.md`. Review the subsequent UI commit for the frontend changes. Publishing requires a separate review and release under the team's branch rules.
 
 ## English generation
 
-All agents share Qwen3.5-2B in non-thinking mode. The interface, user input and source material retain their original language. Generated study content uses English. Chinese source exercises are marked as translations and linked to their original chunks for checking. English quotations must occur in the source.
+All agents share Qwen3.5-2B in non-thinking mode. The study interface is in English. The account dialog, parser and worker may show localized status messages. Source text is preserved. Generated study content uses English. Chinese source exercises are marked as translations and linked to their original chunks for checking. English quotations must occur in the source.
 
 The browser caches the [pinned MLC snapshot](https://huggingface.co/mlc-ai/Qwen3.5-2B-q4f32_1-MLC/tree/d835e5c41aa56174d915e8a3940cde599d3f5a30). The separate `qwen3.5-2b` branch of the Pages repository stores a restorable Git copy. Run `python3 restore.py` on that branch to reconstruct the embedding shard and verify the full checkpoint.
 
@@ -16,12 +20,14 @@ The browser caches the [pinned MLC snapshot](https://huggingface.co/mlc-ai/Qwen3
 
 From the repository root run `python -m http.server 3000 --bind 127.0.0.1 --directory docs` and visit [localhost](http://127.0.0.1:3000/). This static server supports guest study. For accounts and cloud saves use the public workspace above or run the Worker with D1 attached.
 
-1. Drop a PPT, PPTX, PDF, DOCX, UTF-8 TXT or Markdown file into the empty workspace. Inspect the extracted text by clicking the file name. Mark any syllabus as 课程大纲. At least one lecture file is required.
-2. Select 查看计划 or press Ctrl/Command + Enter in the optional study goal. Check the source ranges, task graph and optional instructions. 导出任务包 saves a JSON plan including extracted text. Keep it private.
-3. On a WebGPU device with enough memory, select 启动本地分析. The first run downloads roughly 1.1 GB of Qwen3.5-2B resources from Hugging Face and GitHub. Model weights may be cached. Planning and export still work without WebGPU.
-4. Review explanations, worked slide examples and generated variations. Try the topic questions, unit papers and comprehensive paper before opening each answer. Click a source badge to inspect the underlying text. 下载全部结果 saves all sections, answers and a source index as JSON.
+1. Drop a PPT, PPTX, PDF, DOCX, UTF-8 TXT or Markdown file into the empty workspace. Inspect the extracted text by clicking the file name. Mark any syllabus as **Syllabus**. At least one lecture file is required.
+2. Select **Preview study plan** or press Ctrl/Command + Enter in the optional study goal. Check the source ranges, task graph and optional instructions. **Download plan** saves a JSON plan including extracted text. Keep it private.
+3. On a WebGPU device with enough memory, select **Generate Study Resources**. The first run downloads roughly 1.1 GB of Qwen3.5-2B resources from Hugging Face and GitHub. Model weights may be cached. Planning and export still work without WebGPU.
+4. Review explanations, worked slide examples and generated variations. Try the topic questions, unit papers and comprehensive paper before opening each answer. Click a source badge to inspect the underlying text. **Download** saves all sections, answers and a source index as JSON.
 
-Guests can analyze and download without signing up. Refreshing clears guest work. For cloud saves, choose 登录 / 注册 before adding files. The [account workspace](https://passmyexam.github.io/account.html#login) keeps its own session. If you already started as a guest, your work stays in the first tab. Open the account workspace in a new tab and add your files there. Saving requires explicit confirmation. 我的存档 lists your saved items. Refreshing or closing the page clears the in-memory login token.
+Choose the whole course, one unit per file or one unit total. The default is the whole course. Each run includes chapter and final exams. Pause and resume in the same tab. A downloaded JSON report includes your answers and source labels. Original course files and resumable checkpoints stay in memory.
+
+Guests can analyze and download without signing up. Refreshing clears guest work. For cloud saves, choose **Sign in** before adding files. The [account workspace](https://passmyexam.github.io/account.html#login) keeps its own session. If you already started as a guest, your work stays in the first tab. Open the account workspace in a new tab and add your files there. Saving requires explicit confirmation. **My Library** provides access to saved items. Refreshing or closing the page clears the in-memory login token.
 
 The original file stays local. Saved outlines contain source labels and counts. Saved review sets can include quoted slide questions, generated explanations and answers. Only save material you have permission to store. No question bank, external course search or cloud inference service is used. Content from the model may be inaccurate even with valid source IDs. Verify each explanation against the slides.
 
@@ -33,11 +39,11 @@ Slide/PDF windows span at most 10 original pages. Blocks also stop at 4,000 UTF-
 
 ## GitHub Pages
 
-Publish changes to the [gh-pages branch](https://github.com/passmyexam/ExaminationHelper/tree/gh-pages). Its `.github/workflows/sync-passmyexam.yml` workflow copies the site to the [organization's publishing branch](https://github.com/passmyexam/passmyexam.github.io/tree/gh-pages). GitHub Pages serves that branch at [passmyexam.github.io](https://passmyexam.github.io/). Preserve the workflow when replacing generated assets.
+Publish through a reviewed PR from a `publish-YYYYMMDD` branch based on the [gh-pages branch](https://github.com/passmyexam/ExaminationHelper/tree/gh-pages). Its `.github/workflows/sync-passmyexam.yml` workflow copies the site to the [organization's publishing branch](https://github.com/passmyexam/passmyexam.github.io/tree/gh-pages). GitHub Pages serves that branch at [passmyexam.github.io](https://passmyexam.github.io/). Preserve the workflow when replacing generated assets.
 
 - The live branch uses `account.html` to open the existing hosted workspace under the organization URL. The hosted workspace handles credentials and archives. Guest files stay in the guest tab.
 - This development branch also contains the embedded account panel. Run `node pages/build.mjs` and `node tests/pages.cjs` to test it locally. Its Worker frame policy and `docs/panel.js` message checks both require `https://passmyexam.github.io`.
-- Before replacing the live account page with the embedded panel build, deploy the matching Worker and panel to the account service and verify a test save. Keep the current account page in place while the service uses the previous policy. Keep Worker code, credentials and database migrations out of Pages.
+- Before replacing the live account page with the embedded panel build, deploy the matching Worker and panel to the account service and verify a test save. Keep the current account page in place while the service uses the previous policy. The release should retain the Pages account scripts, copy `workspace.css`, `inter.woff2` and the new workspace scripts, and keep the public CSP including `frame-src 'none'`. Keep Worker code, credentials and database migrations out of Pages.
 
 ## Task #2 · Accounts and hosting
 
